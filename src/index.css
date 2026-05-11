@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 192 100% 96%;
+    --foreground: 215 50% 25%;
+
+    --card: 192 100% 98%;
+    --card-foreground: 215 50% 25%;
+
+    --popover: 192 100% 98%;
+    --popover-foreground: 215 50% 25%;
+
+    --primary: 338 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 338 100% 70%;
+
+    --secondary: 265 45% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 192 60% 94%;
+    --muted-foreground: 215 30% 45%;
+
+    --accent: 38 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 338 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(338 100% 60%), hsl(265 45% 45%));
+    --gradient-secondary: linear-gradient(135deg, hsl(265 45% 45%), hsl(215 50% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(38 100% 50%), hsl(338 100% 60%));
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(338 100% 65% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, hsl(265 45% 50% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, hsl(38 100% 55% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 50%, hsl(338 100% 60% / 0.1) 0px, transparent 50%),
+                     radial-gradient(at 0% 100%, hsl(265 45% 45% / 0.1) 0px, transparent 50%);
+    --gradient-hero: linear-gradient(180deg, hsl(192 100% 96%) 0%, hsl(192 80% 94%) 50%, hsl(192 60% 92%) 100%);
+    
+    /* Shadows */
+    --shadow-primary: 0 10px 40px -10px hsl(338 100% 60% / 0.3);
+    --shadow-secondary: 0 10px 40px -10px hsl(265 45% 45% / 0.3);
+    --shadow-glow: 0 0 60px hsl(338 100% 70% / 0.4);
+    --shadow-card: 0 4px 20px -4px hsl(215 50% 25% / 0.08);
+    --shadow-card-hover: 0 12px 40px -8px hsl(338 100% 60% / 0.2), 0 4px 20px -4px hsl(215 50% 25% / 0.1);
+    
+    /* Background Patterns */
+    --pattern-dots: radial-gradient(circle, hsl(338 100% 60% / 0.08) 1px, transparent 1px);
+    --pattern-grid: linear-gradient(hsl(338 100% 60% / 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, hsl(338 100% 60% / 0.05) 1px, transparent 1px);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-mesh {
+    background: var(--gradient-mesh);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .pattern-dots {
+    background-image: var(--pattern-dots);
+    background-size: 24px 24px;
+  }
+  
+  .pattern-grid {
+    background-image: var(--pattern-grid);
+    background-size: 40px 40px;
+  }
+  
+  .glass-card {
+    background: hsl(192 100% 98% / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(192 60% 80% / 0.3);
+  }
+  
+  .gradient-border {
+    position: relative;
+    background: hsl(192 100% 98%);
+  }
+  
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
